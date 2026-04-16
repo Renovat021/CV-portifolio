@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 33% 98%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 193 91% 42%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 30% 94%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 29% 96%;
+    --muted-foreground: 215 16% 40%;
+    --accent: 163 75% 40%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 78% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214 25% 86%;
+    --input: 214 25% 86%;
+    --ring: 193 91% 42%;
+    --radius: 1.25rem;
+  }
+
+  .dark {
+    --background: 222 40% 7%;
+    --foreground: 210 20% 96%;
+    --card: 224 33% 11%;
+    --card-foreground: 210 20% 96%;
+    --popover: 224 33% 11%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 190 88% 62%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 221 27% 17%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 222 24% 14%;
+    --muted-foreground: 214 15% 70%;
+    --accent: 163 75% 56%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 78% 60%;
+    --destructive-foreground: 210 20% 96%;
+    --border: 221 24% 20%;
+    --input: 221 24% 20%;
+    --ring: 190 88% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-image:
+      radial-gradient(circle at top, rgba(44, 211, 255, 0.10), transparent 28%),
+      radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.08), transparent 18%),
+      linear-gradient(180deg, #f7fbff 0%, #eff5fb 46%, #f8fbff 100%);
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-family: var(--font-display), sans-serif;
+  }
+
+  .font-body {
+    font-family: var(--font-body), sans-serif;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    background-color: hsl(var(--card) / 0.72);
+    border-color: hsl(var(--border) / 0.9);
+    @apply border backdrop-blur-xl shadow-[0_24px_80px_-32px_rgba(15,23,42,0.25)];
+  }
+
+  .section-spacing {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .grid-overlay {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.65), transparent);
+  }
+
+  .noise-overlay {
+    background-image: radial-gradient(rgba(255,255,255,0.08) 0.5px, transparent 0.5px);
+    background-size: 14px 14px;
+    opacity: 0.22;
+  }
+
+  .soft-divider {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--border) / 0.95),
+      transparent
+    );
+    @apply h-px w-full;
+  }
+
+  .headline-glow {
+    text-shadow: 0 0 42px rgba(86, 229, 255, 0.24);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(to right, #0e1727 4%, #152033 25%, #0e1727 36%);
+  background-size: 1000px 100%;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09111d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #2cd3ff, #2ad1a3);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #60defe, #58e4be);
+}
+  html.dark body {
+    background-image:
+      radial-gradient(circle at top, rgba(44, 211, 255, 0.12), transparent 30%),
+      radial-gradient(circle at 80% 20%, rgba(91, 247, 196, 0.08), transparent 18%),
+      linear-gradient(180deg, #0a0f1a 0%, #090d16 45%, #0b1020 100%);
+  }
